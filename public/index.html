@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Baixar Música do Suno Grátis Online (WAV) | Suno Downloader</title>
+  <meta name="description" content="Suno downloader online grátis. Cole qualquer link público do Suno e baixe músicas em WAV de alta qualidade em segundos (ou converta para MP3). Sem cadastro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-label="Suno Downloader">
+          <circle cx="16" cy="16" r="15" fill="#15d1ff"/>
+          <path d="M9 20v-6l4 3 4-6 4 5 2-2v6z" fill="#04222b"/>
+        </svg>
+        <span class="brand-name">Suno Downloader</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">Menu
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="https://vocuno.com/agent">Chat</a>
+        <a href="https://vocuno.com/app">Criar</a>
+        <a href="https://vocuno.com/cover">Cover IA</a>
+        <a href="https://vocuno.com/ai-musician">AI Artist</a>
+        <a href="https://vocuno.com/studio">Estúdio</a>
+        <a href="https://vocuno.com/distribution">Distribuir</a>
+        <a href="https://vocuno.com/listen">Descobrir</a>
+        <a href="https://vocuno.com/marketplace">Amostras</a>
+        <span class="price-wrap">
+          <a href="https://vocuno.com/pt/precos">Preços</a>
+          <span class="off-badge">Até 30% OFF</span>
+        </span>
+        <a href="https://vocuno.com/blog">Blog</a>
+        <a href="https://vocuno.com/mcp">MCP e CLI</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================= HERO + TOOL ================= -->
+    <section class="hero" id="topo">
+      <div class="hero-glow glow-a" aria-hidden="true"></div>
+      <div class="hero-glow glow-b" aria-hidden="true"></div>
+
+      <div class="hero-head">
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+          Suno Downloader
+        </span>
+        <h1>Salve suas músicas Suno. <span class="h1-sub">Baixador Suno</span></h1>
+        <p class="hero-desc">Cole qualquer link público de música do Suno e salve-o como WAV em segundos. Depois, separe os stems, adicione vocais ou continue criando no Vocuno.</p>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Tool card -->
+        <section class="tool-card" id="suno-downloader-tool">
+          <div class="input-row">
+            <input type="text" id="urlInput" placeholder="Cole uma URL de música do Suno (suno.com/song/...)" autocomplete="off" spellcheck="false" />
+            <button type="button" id="downloadBtn" class="btn-primary" title="Salvar música do Suno como WAV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span id="downloadBtnLabel">Baixar WAV</span>
+            </button>
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+
+          <div class="link-chips" aria-label="Tipos de link">
+            <span class="chip"><svg class="chip-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><code>suno.com/song/...</code><span>link da música</span></span>
+            <span class="chip"><svg class="chip-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><code>suno.com/s/...</code><span>link curto</span></span>
+          </div>
+
+          <p class="tool-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg>
+            Downloads ilimitados do Suno, sem cadastro.
+            <a href="https://vocuno.com/pt/precos">Ver planos
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </p>
+          <p class="tool-disclaimer">Baixe apenas áudio que você possui, tem permissão para usar ou tem permissão para processar para trabalho criativo privado.</p>
+
+          <!-- result card (hidden until resolve) -->
+          <div class="result-card hidden" id="resultCard">
+            <img id="resultCover" class="result-cover" alt="" />
+            <div class="result-meta">
+              <p class="result-title" id="resultTitle"></p>
+              <p class="result-sub" id="resultSub"></p>
+              <div class="result-actions">
+                <button class="btn-primary btn-sm" id="wavBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Baixar WAV
+                </button>
+                <button class="btn-ghost btn-sm" id="origBtn">Original (m4a/mp3)</button>
+                <button class="btn-ghost btn-sm" id="previewBtn" aria-label="Reproduzir">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+                  <span id="previewLabel">Ouvir</span>
+                </button>
+              </div>
+              <p class="result-status" id="resultStatus"></p>
+            </div>
+          </div>
+
+          <!-- social proof -->
+          <div class="proof">
+            <div class="proof-avatars">
+              <img src="https://i.scdn.co/image/ab6761610000e5ebca4b4b8d6904c28d776470b9" alt="Rolipso" loading="lazy" onerror="this.style.display='none'"/>
+              <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fshoby.jpeg?alt=media" alt="Shoby" loading="lazy" onerror="this.style.display='none'"/>
+              <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fdualities.jpeg?alt=media" alt="Dualities" loading="lazy" onerror="this.style.display='none'"/>
+              <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fbastize.jpeg?alt=media" alt="Bastize" loading="lazy" onerror="this.style.display='none'"/>
+            </div>
+            <span class="proof-text"><b>700M+</b> streams entre eles</span>
+            <ul class="ratings">
+              <li><a href="https://www.trustpilot.com/review/vocuno.com" target="_blank" rel="noopener">★ 4.8 <small>Trustpilot</small></a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.vocuno.app" target="_blank" rel="noopener">★ 4.7 <small>Google Play</small></a></li>
+              <li><a href="https://apps.apple.com/app/vocuno/id6778045896" target="_blank" rel="noopener">★ 4.9 <small>App Store</small></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- example player card -->
+        <aside class="example-card">
+          <div class="example-head">
+            <img src="https://vocuno.com/images/examples/thumbs/cover-neon-drive.webp" alt="" class="example-cover" onerror="this.style.display='none'"/>
+            <div class="example-meta">
+              <p class="example-title">Neon Drive</p>
+              <p class="example-sub">Reimagine a faixa em um gênero completamente novo com um remix alimentado por IA.</p>
+            </div>
+            <button class="play-fab" id="examplePlay" aria-label="Reproduzir">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+            </button>
+          </div>
+          <div class="waveform" id="waveform" aria-hidden="true"></div>
+          <div class="waveform-times"><span id="exTime">0:00</span><span id="exDur">–:––</span></div>
+          <div class="example-tabs" role="group" aria-label="Exemplos">
+            <button class="tab active" type="button" data-src="https://vocuno.com/audio/examples/song-neon-drive.mp3">Neon Drive</button>
+            <button class="tab" type="button" data-src="https://vocuno.com/audio/examples/song-neon-drive.mp3">Neon Drive (Acústico)</button>
+            <button class="tab" type="button" data-src="https://vocuno.com/audio/examples/song-neon-drive.mp3">Neon Drive (Drum and bass)</button>
+          </div>
+          <a class="btn-ghost btn-remix" href="https://vocuno.com/pt/remix">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+            Remixe com IA
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section" id="how-it-works">
+      <div class="section-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Como baixar músicas do Suno como WAV</h2>
+        <p class="section-sub">De um link do Suno a um WAV no seu computador.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Cole um link de música do Suno</h3>
+          <p>Copie um link suno.com/song/... ou um link de compartilhamento e cole acima.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Salve como WAV</h3>
+          <p>O baixador busca o áudio da música e te entrega um WAV pronto para sua DAW.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>Continue criando</h3>
+          <p>Separe stems, adicione vocais, extraia MIDI ou abra no Studio.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Confiado por artistas com mais de 3M de ouvintes mensais</h2>
+      </div>
+      <div class="testimonials">
+        <article class="t-card">
+          <img src="https://i.scdn.co/image/ab6761610000e5ebca4b4b8d6904c28d776470b9" alt="Rolipso" loading="lazy" onerror="this.style.display='none'"/>
+          <h3>Rolipso <small>Fundador · 1.1M ouvintes mensais</small></h3>
+          <blockquote>Criei o Vocuno porque era a ferramenta que me faltava como produtor. Tudo o que realmente uso, num só lugar, para nunca ter que interromper uma sessão para ir procurar.</blockquote>
+          <a class="t-quote" href="https://www.trustpilot.com/reviews/6abde23e85946d702bae8ffc" target="_blank" rel="noopener">“Adoro absolutamente este app. Ele deixou minha música incrível.” — Jen Brown, Trustpilot</a>
+        </article>
+        <article class="t-card">
+          <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fshoby.jpeg?alt=media" alt="Shoby" loading="lazy" onerror="this.style.display='none'"/>
+          <h3>Shoby <small>858k ouvintes mensais</small></h3>
+          <blockquote>Eu costumava pular entre cinco plataformas para terminar uma música. Agora é um só fluxo de trabalho, e fico na zona criativa do início ao fim.</blockquote>
+          <a class="t-quote" href="https://www.trustpilot.com/reviews/6a7fbb858867b81b2ba870d8" target="_blank" rel="noopener">“A facilidade de uso e o produto final são de tirar o fôlego.” — James Owens, Trustpilot</a>
+        </article>
+        <article class="t-card">
+          <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fdualities.jpeg?alt=media" alt="Dualities" loading="lazy" onerror="this.style.display='none'"/>
+          <h3>Dualities <small>375k ouvintes mensais</small></h3>
+          <blockquote>Todo o fluxo de produção vive num só ecossistema. Composição, vocais, mixagem. Agora faz parte do meu processo regular de produção.</blockquote>
+          <a class="t-quote" href="https://www.trustpilot.com/reviews/6a9f8a3084f9f9fb717c86ba" target="_blank" rel="noopener">“Resultado fantástico, ótima fidelidade de áudio.” — Faiz Ahmed, Trustpilot</a>
+        </article>
+        <article class="t-card">
+          <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fbastize.jpeg?alt=media" alt="Bastize" loading="lazy" onerror="this.style.display='none'"/>
+          <h3>Bastize <small>356k ouvintes mensais</small></h3>
+          <blockquote>Entendi em cerca de dois minutos. Simplifica a criação musical em vez de adicionar complexidade, o que é raro numa ferramenta de IA.</blockquote>
+          <a class="t-quote" href="https://www.trustpilot.com/reviews/6aa9b3f03254a68919ffde93" target="_blank" rel="noopener">“Gerei a música com base numa letra que escrevi sobre a vida do meu avô, e isso me levou às lágrimas.” — Bruno Moore, Trustpilot</a>
+        </article>
+        <article class="t-card">
+          <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fmodernculture.jpeg?alt=media" alt="Modern Culture" loading="lazy" onerror="this.style.display='none'"/>
+          <h3>Modern Culture <small>300k ouvintes mensais</small></h3>
+          <blockquote>Não ter mais que alternar entre sites de IA é a maior vitória. Um só lugar, muito menos energia criativa desperdiçada, uma fração do custo.</blockquote>
+          <a class="t-quote" href="https://www.trustpilot.com/reviews/6a82b34cd69d6bf2d6fce84b" target="_blank" rel="noopener">“A liberdade criativa no Vocuno não tem preço.” — JamesAnthony, Trustpilot</a>
+        </article>
+        <article class="t-card">
+          <img src="https://cdn.vocuno.com/v0/b/vocals-81f4b.firebasestorage.app/o/testimonials%2Fmoise.jpeg?alt=media" alt="Moise" loading="lazy" onerror="this.style.display='none'"/>
+          <h3>Moise <small>292k ouvintes mensais</small></h3>
+          <blockquote>Está estruturado como um ambiente de produção real. Quase uma DAW de nova geração, com todas as principais ferramentas de IA conectadas dentro de um só fluxo de trabalho.</blockquote>
+          <a class="t-quote" href="https://www.trustpilot.com/reviews/6a90816cde86014672839bff" target="_blank" rel="noopener">“O app entregou uma música impressionante na minha primeira gravação.” — Jackson Uchendu, Trustpilot</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= COMPARISON ================= -->
+    <section class="section">
+      <div class="section-head">
+        <p class="eyebrow">Por que criadores trocam</p>
+        <h2>Uma conta supera cinco apps</h2>
+        <p class="section-sub">Crie, finalize, lance. Uma conta faz tudo.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Vocuno</th><th>Suno</th><th>Udio</th><th>Eleven Music</th><th>Mureka</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>14 IAs musicais em um app</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Downloads ilimitados</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Distribua no Spotify e Apple Music</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Funciona no ChatGPT e Claude</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Separação de stems</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Troca de voz com IA</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Estúdio multipista</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Apps para iPhone e Android</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Uso comercial</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pricing">
+        <div class="pricing-col">
+          <h3>O que você pagaria à parte</h3>
+          <ul class="price-list">
+            <li><span>Suno Pro · Geração de músicas</span><b>US$ 10/mês</b></li>
+            <li><span>ElevenLabs Creator · Músicas e vozes de IA</span><b>US$ 22/mês</b></li>
+            <li><span>Udio Standard · Geração de músicas</span><b>US$ 10/mês</b></li>
+            <li><span>Google AI Plus (Lyria) · Geração de músicas</span><b>US$ 4,99/mês</b></li>
+            <li><span>MusicGPT Plus · Geração de músicas</span><b>US$ 11,99/mês</b></li>
+            <li><span>Moises Premium · Separação de stems</span><b>US$ 5,99/mês</b></li>
+            <li class="total"><span>Total para 6 apps</span><b>US$ 64,97/mês</b></li>
+          </ul>
+        </div>
+        <div class="pricing-col highlight">
+          <h3>Vocuno Starter <span class="save-badge">Economize 71%</span></h3>
+          <p class="big-price">US$ 19/mês</p>
+          <p class="save-line">Você economiza US$ 45,97 por mês</p>
+          <p class="price-note">Todos os 6 apps nessa fatura, em uma única conta. Também incluído: mais 8 ferramentas de música com IA, troca de voz, lançamento em streaming, estúdio multipista e integração com ChatGPT e Claude.</p>
+          <a class="btn-primary" href="https://vocuno.com/pt/precos">Comece por US$ 19/mês</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEO CONTENT ================= -->
+    <section class="section seo">
+      <h2>Download de WAV do Suno</h2>
+      <p>Baixe músicas do Suno como WAV — esta página transforma um link público de música do Suno em um arquivo WAV que você pode guardar, editar e arquivar, não um stream que só toca no navegador. WAV é o formato que produtores esperam em uma DAW: sem perda extra a cada bounce, pronto para separação de stems, masterização ou preparação de lançamento. Cole o link uma vez e salve o arquivo sem instalar um aplicativo.</p>
+      <ul class="seo-list">
+        <li>Salve uma música pública do Suno como WAV</li>
+        <li>Pronto para Logic, Ableton, FL Studio e mais</li>
+        <li>Mantenha uma cópia local das músicas que você fez</li>
+        <li>Envie seu WAV para separação de stems, conversão de voz ou Studio</li>
+      </ul>
+
+      <h2>Por que salvar músicas do Suno como WAV?</h2>
+      <p>Formatos comprimidos são bons para ouvir. Para produção, você quer lossless: cada re-codificação de um arquivo com perdas adiciona artefatos, e DAWs esperam WAV quando você arrasta uma referência, sample ou vocal para um projeto. Você obtém um WAV para cada link público de música.</p>
+
+      <h2>Links de música vs links de compartilhamento</h2>
+      <p>O botão Compartilhar do Suno cria links curtos suno.com/s/. O baixador segue até a página da música e salva como um link direto suno.com/song/... .</p>
+      <div class="link-types">
+        <div class="link-type"><b>suno.com/song/...</b><span>Link da música, baixa diretamente</span></div>
+        <div class="link-type"><b>suno.com/s/...</b><span>Link curto, funciona da mesma forma</span></div>
+      </div>
+
+      <h2>Após o download</h2>
+      <p>Estenda, separe os stems ou faça um cover com uma nova voz.</p>
+      <div class="tool-links">
+        <a href="https://vocuno.com/pt/estender-musica">Estender Qualquer Música</a>
+        <a href="https://vocuno.com/pt/separador-de-instrumentos">Separador de Stems com IA</a>
+        <a href="https://vocuno.com/cover">Gerador de Covers com IA</a>
+        <a href="https://vocuno.com/pt/criar-musica-ai">Crie sua própria música</a>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div class="faq" id="faq">
+        <details class="faq-item">
+          <summary>Como faço para baixar uma música do Suno como WAV de alta qualidade?</summary>
+          <p>Cole um link público suno.com/song/... (ou um link de compartilhamento) na caixa desta página. O baixador salva a música como WAV pronto para sua DAW. Músicas privadas ou excluídas não podem ser buscadas; para essas, use o botão de download do próprio Suno enquanto estiver logado.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso baixar músicas do Suno em qualidade lossless?</summary>
+          <p>Você obtém um arquivo WAV, que não adiciona mais perdas quando você edita ou faz bounce. Ele não pode recuperar detalhes que o próprio arquivo de áudio do Suno não tem.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Isso me dá WAV ou MP3?</summary>
+          <p>WAV. Se precisar de outro formato depois, use o conversor de áudio grátis do Vocuno.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso colar um link de compartilhamento suno.com/s/...?</summary>
+          <p>Sim. O baixador segue o link de compartilhamento até a página da música e então baixa o áudio como WAV da mesma forma que um link direto da música.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Preciso de uma conta Suno ou Vocuno?</summary>
+          <p>Nenhuma conta é necessária para os downloads grátis nesta página.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso fazer backup de toda a minha biblioteca Suno de uma vez?</summary>
+          <p>O backup em massa da biblioteca via extensão do Chrome está pausado. Para músicas individuais, cole cada link público de música aqui para baixar WAV de alta qualidade.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Isso também funciona com Udio e outras ferramentas de música com IA?</summary>
+          <p>Músicas que você faz com Udio dentro do Vocuno baixam direto da sua biblioteca. Para outros links de áudio públicos, use o baixador de áudio geral.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Posso usar comercialmente músicas do Suno baixadas?</summary>
+          <p>Os termos do Suno decidem isso, não o método de download. O baixador só fornece uma cópia WAV local de uma música que você fez. Fique dentro dos direitos do seu plano Suno para uso comercial.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= MORE TOOLS ================= -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Mais Ferramentas de Música com IA</h2>
+        <p class="section-sub">Explore o que mais você pode criar com a Vocuno</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-tile" href="https://vocuno.com/find-song-from-video"><h3>Encontrar Música de Vídeo</h3><p>Cole um link do YouTube, TikTok ou Reels e obtenha o título da música, artista e pontuação de correspondência.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/pt/criar-musica-ai"><h3>Criar Músicas com IA</h3><p>Transforme letras ou um prompt de texto em uma música completa com vocais e instrumentais de IA.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/pt/use-case/udio-downloader"><h3>Baixador Udio</h3><p>Salve suas músicas do Udio localmente como MP3 ou WAV a partir de um link de música público.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/pt/baixador-em-massa"><h3>Baixador em Lote</h3><p>Baixe áudio do Suno, Udio e outras fontes públicas em lotes ilimitados.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/pt/separador-de-instrumentos"><h3>Separador de Stems com IA</h3><p>Divida qualquer música em stems de vocais, bateria, baixo e instrumentos online.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/cover"><h3>Gerador de Covers com IA</h3><p>Crie um cover com IA de qualquer música pública com novas letras, uma nova voz e um novo estilo.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/pt/use-case/audio-downloader-from-url"><h3>Baixador de Áudio</h3><p>Baixador de áudio de URL.</p></a>
+        <a class="tool-tile" href="https://vocuno.com/pt/use-case/wav-to-mp3-converter"><h3>WAV para MP3</h3><p>Comprima Áudio de Estúdio para Compartilhar.</p></a>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+      <h2>Sua próxima música começa aqui.</h2>
+      <p>Faça sua primeira faixa grátis. Sem cartão.</p>
+      <a class="btn-primary btn-lg" href="#suno-downloader-tool">Salvar minha música Suno</a>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Criar</h4>
+        <a href="https://vocuno.com/pt/criar-musica-ai">Gerador de Música AI</a>
+        <a href="https://vocuno.com/cover">Gerador de Cover IA</a>
+        <a href="https://vocuno.com/pt/remix">Criador de Covers e Remixes com IA</a>
+        <a href="https://vocuno.com/agent">Agente AI</a>
+        <a href="https://vocuno.com/pt/estender-musica">Extensor de Música</a>
+        <a href="https://vocuno.com/pt/gerador-de-letras-ai">Gerador de Letras com IA</a>
+      </div>
+      <div class="footer-col">
+        <h4>Vocais</h4>
+        <a href="https://vocuno.com/pt/gerador-de-vocais-ai">Gerador Vocal AI</a>
+        <a href="https://vocuno.com/pt/adicionar-vocais-a-musica">Adicionar Vocais à Música</a>
+        <a href="https://vocuno.com/pt/conversor-de-voz">Conversor de Voz com IA</a>
+        <a href="https://vocuno.com/pt/clonagem-de-voz">Clonagem de Voz</a>
+        <a href="https://vocuno.com/vocal-range-test">Localizador de Extensão Vocal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Stems e Remix</h4>
+        <a href="https://vocuno.com/pt/separador-de-instrumentos">Separador de Stems</a>
+        <a href="https://vocuno.com/pt/removedor-vocal">Remover Vocal</a>
+        <a href="https://vocuno.com/pt/use-case/vocal-stems-extractor">Extrator Vocal</a>
+        <a href="https://vocuno.com/song-mashup-maker">Criador de Mashups</a>
+        <a href="https://vocuno.com/pt/mixagem-de-audio">Mixagem de Áudio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Analisar</h4>
+        <a href="https://vocuno.com/pt/reconhecimento-de-audio">Identificador de Música</a>
+        <a href="https://vocuno.com/find-song-from-video">Encontrar Música de Vídeo</a>
+        <a href="https://vocuno.com/pt/detector-de-bpm">Detector de BPM</a>
+        <a href="https://vocuno.com/pt/encontrar-acordes">Localizador de Acordes</a>
+        <a href="https://vocuno.com/pt/audio-para-midi">Áudio para MIDI</a>
+      </div>
+      <div class="footer-col">
+        <h4>Utilitários</h4>
+        <a href="https://vocuno.com/pt/conversor-de-audio">Conversor de Áudio</a>
+        <a href="https://vocuno.com/pt/use-case/wav-to-mp3-converter">WAV para MP3</a>
+        <a href="https://vocuno.com/pt/baixador-em-massa">Baixador em Lote</a>
+        <a href="#">Baixador Suno</a>
+        <a href="https://vocuno.com/pt/use-case/udio-downloader">Baixador de Udio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <a href="https://vocuno.com/pt/precos">Preços</a>
+        <a href="https://vocuno.com/listen">Ouvir</a>
+        <a href="https://vocuno.com/marketplace">Mercado de Amostras</a>
+        <a href="https://vocuno.com/mcp">Servidor MCP</a>
+        <a href="https://vocuno.com/changelog">Novidades</a>
+        <a href="https://support.vocuno.com">Suporte</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="https://vocuno.com/pt/privacidade">Política de Privacidade</a>
+        <a href="https://vocuno.com/pt/termos">Termos de Serviço</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Clone do Vocuno Suno Downloader</p>
+  </footer>
+</div>
+
+<audio id="exampleAudio" preload="metadata"></audio>
+<script src="/app.js"></script>
+</body>
+</html>

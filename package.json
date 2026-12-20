@@ -1,0 +1,12 @@
+{
+  "name": "suno-downloader-clone",
+  "version": "1.0.0",
+  "description": "Clone do Baixador Suno do Vocuno: cola um link suno.com e baixa em WAV.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
