@@ -37,7 +37,7 @@ xchacha [^2] uses the subkey and remaining 8 byte nonce with ChaCha20 as normal
  * @module
  */
 // prettier-ignore
-import { abool, abytes, anumber, checkOpts, clean, copyBytes, u32 } from "./utils.js";
+import { abool, abytes, anumber, checkOpts, clean, copyBytes, u32 } from "./ciphers-utils.js";
 // We can't make top-level var depend on utils.utf8ToBytes
 // because it's not present in all envs. Creating a similar fn here
 const _utf8ToBytes = (str) => Uint8Array.from(str.split('').map((c) => c.charCodeAt(0)));

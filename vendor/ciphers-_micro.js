@@ -6,8 +6,8 @@
  */
 /*! noble-ciphers - MIT License (c) 2023 Paul Miller (paulmillr.com) */
 // prettier-ignore
-import { createCipher, rotl } from "./_arx.js";
-import { abytes, bytesToHex, concatBytes, equalBytes, hexToNumber, numberToBytesBE, u64Lengths, wrapCipher, } from "./utils.js";
+import { createCipher, rotl } from "./ciphers-_arx.js";
+import { abytes, bytesToHex, concatBytes, equalBytes, hexToNumber, numberToBytesBE, u64Lengths, wrapCipher, } from "./ciphers-utils.js";
 function bytesToNumberLE(bytes) {
     abytes(bytes);
     return hexToNumber(bytesToHex(Uint8Array.from(bytes).reverse()));

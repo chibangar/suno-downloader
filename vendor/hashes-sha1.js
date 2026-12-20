@@ -1,5 +1,5 @@
-import { HashMD, Chi, Maj } from './_md.js';
-import { rotl, wrapConstructor } from './utils.js';
+import { HashMD, Chi, Maj } from './hashes-_md.js';
+import { rotl, wrapConstructor } from './hashes-utils.js';
 // SHA1 (RFC 3174). It was cryptographically broken: prefer newer algorithms.
 // Initial state
 const SHA1_IV = /* @__PURE__ */ new Uint32Array([

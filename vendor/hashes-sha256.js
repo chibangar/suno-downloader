@@ -1,5 +1,5 @@
-import { HashMD, Chi, Maj } from './_md.js';
-import { rotr, wrapConstructor } from './utils.js';
+import { HashMD, Chi, Maj } from './hashes-_md.js';
+import { rotr, wrapConstructor } from './hashes-utils.js';
 // SHA2-256 need to try 2^128 hashes to execute birthday attack.
 // BTC network is doing 2^70 hashes/sec (2^95 hashes/year) as per late 2024.
 // Round constants:

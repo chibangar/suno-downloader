@@ -1,5 +1,5 @@
-import { aexists, aoutput } from './_assert.js';
-import { Hash, createView, toBytes } from './utils.js';
+import { aexists, aoutput } from './hashes-_assert.js';
+import { Hash, createView, toBytes } from './hashes-utils.js';
 /**
  * Polyfill for Safari 14
  */

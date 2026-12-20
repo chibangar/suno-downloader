@@ -3,7 +3,7 @@
  * @module
  * @deprecated
  */
-import { abytes as ab, abool as abool_, aexists as ae, anumber as an, aoutput as ao, } from "./utils.js";
+import { abytes as ab, abool as abool_, aexists as ae, anumber as an, aoutput as ao, } from "./ciphers-utils.js";
 /** @deprecated Use import from `noble/hashes/utils` module */
 export const abool = abool_;
 /** @deprecated Use import from `noble/hashes/utils` module */
