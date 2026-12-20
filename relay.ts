@@ -36,5 +36,17 @@ Deno.serve(async (req) => {
     });
   }
 
+  // GET /resolve/<url> — resolve share links (suno.com/s/...) seguindo redirects
+  const share = url.pathname.match(/^\/resolve\/(.+)$/);
+  if (share) {
+    const target = decodeURIComponent(share[1]);
+    const r = await fetch(target, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    const html = await r.text();
+    const m = html.match(/suno\.com\/song\/([0-9a-f-]{36})/i) || html.match(/"id":"([0-9a-f-]{36})"/);
+    return new Response(JSON.stringify({ clipId: m ? m[1] : null, finalUrl: r.url }), {
+      headers: { ...CORS, 'Content-Type': 'application/json' },
+    });
+  }
+
   return new Response('suno-relay ok', { headers: CORS });
 });

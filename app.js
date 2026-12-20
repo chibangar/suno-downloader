@@ -148,13 +148,27 @@ async function staticResolve(input) {
   if (!/(^|\.)suno\.com$/i.test(url.hostname)) throw new Error('Cole um link do Suno: suno.com/song/... ou suno.com/s/...');
 
   const relay = getRelay();
-  let clipId = null;
+  let clipId = (url.href.match(CLIP_RE) || [])[1] || null;
   let title = null, cover = null, audioUrl = null;
 
-  // 1) via relay /clip (se configurado) — mais fiável
-  const direct = url.href.match(CLIP_RE);
-  if (direct) clipId = direct[1];
-  if (relay && clipId) {
+  // share link: resolve clipId via relay (prefer) or HTML proxy
+  if (!clipId) {
+    if (relay) {
+      try {
+        const r = await fetch(relay + '/resolve/' + encodeURIComponent(url.href), { signal: AbortSignal.timeout(25000) });
+        if (r.ok) clipId = (await r.json()).clipId;
+      } catch { /* fallback */ }
+    }
+    if (!clipId) {
+      const html = await fetchSunoHtml(url.href);
+      const m = html.match(CLIP_RE) || html.match(/"id":"([0-9a-f-]{36})"/);
+      if (!m) throw new Error('Não foi achar a música neste link de partilha.');
+      clipId = m[1];
+    }
+  }
+
+  // metadata via relay /clip
+  if (relay) {
     try {
       const r = await fetch(relay + '/clip/' + clipId, { signal: AbortSignal.timeout(20000) });
       if (r.ok) {
@@ -164,20 +178,17 @@ async function staticResolve(input) {
         const mu = (j.media_urls || [])[0];
         if (mu && mu.url) audioUrl = mu.url;
       }
-    } catch { /* fallback abaixo */ }
+    } catch { /* fallback */ }
   }
 
-  // 2) via HTML da página (resolve share links + título/capa em falta)
-  if (!title || !audioUrl || !clipId) {
-    const html = await fetchSunoHtml(url.href);
-    if (!clipId) {
-      const m = html.match(CLIP_RE) || html.match(/"id":"([0-9a-f-]{36})"/);
-      if (!m) throw new Error('Não foi achar a música neste link de partilha.');
-      clipId = m[1];
-    }
-    if (!title) title = metaContent(html, 'og:title');
-    if (!cover) cover = metaContent(html, 'og:image');
-    if (!audioUrl) audioUrl = extractAudioUrl(html);
+  // fallback: HTML da página para metadados em falta
+  if (!title || !audioUrl) {
+    try {
+      const html = await fetchSunoHtml('https://suno.com/song/' + clipId);
+      if (!title) title = metaContent(html, 'og:title');
+      if (!cover) cover = metaContent(html, 'og:image');
+      if (!audioUrl) audioUrl = extractAudioUrl(html);
+    } catch { /* usa defaults */ }
   }
 
   title = (title || 'Música do Suno').replace(/\s*\|\s*Suno\s*$/i, '').trim();
