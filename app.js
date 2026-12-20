@@ -11,6 +11,17 @@ const CLIP_RE = /suno\.com\/song\/([0-9a-f-]{36})/i;
 const RIGHTS_URL = 'https://studio-api-prod.suno.com/api/mango/rights';
 const CF_FALLBACK = 'https://d2lwuy8qc234o3.cloudfront.net/1/clip/';
 
+// Relay (Deno Deploy) para o modo estático: guarda em localStorage / ?relay=
+function getRelay() {
+  try {
+    const q = new URLSearchParams(location.search).get('relay');
+    if (q) localStorage.setItem('suno-relay', q);
+    return (localStorage.getItem('suno-relay') || '').replace(/\/+$/, '');
+  } catch {
+    return '';
+  }
+}
+
 function slugify(s) {
   return (
     String(s || 'suno').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'suno'
@@ -136,34 +147,71 @@ async function staticResolve(input) {
   try { url = new URL(/^https?:\/\//i.test(input) ? input : 'https://' + input); } catch { throw new Error('Link inválido.'); }
   if (!/(^|\.)suno\.com$/i.test(url.hostname)) throw new Error('Cole um link do Suno: suno.com/song/... ou suno.com/s/...');
 
+  const relay = getRelay();
   let clipId = null;
-  let html = '';
+  let title = null, cover = null, audioUrl = null;
+
+  // 1) via relay /clip (se configurado) — mais fiável
   const direct = url.href.match(CLIP_RE);
-  if (direct) {
-    clipId = direct[1];
-    try { html = await fetchSunoHtml(url.href); } catch { html = ''; }
-  } else {
-    html = await fetchSunoHtml(url.href); // follows share-link redirect
-    const m = html.match(CLIP_RE) || html.match(/"id":"([0-9a-f-]{36})"/);
-    if (!m) throw new Error('Não foi achar a música neste link de partilha.');
-    clipId = m[1];
+  if (direct) clipId = direct[1];
+  if (relay && clipId) {
+    try {
+      const r = await fetch(relay + '/clip/' + clipId, { signal: AbortSignal.timeout(20000) });
+      if (r.ok) {
+        const j = await r.json();
+        title = j.display_name || j.title || null;
+        cover = j.image_url || null;
+        const mu = (j.media_urls || [])[0];
+        if (mu && mu.url) audioUrl = mu.url;
+      }
+    } catch { /* fallback abaixo */ }
   }
 
-  const title = (metaContent(html, 'og:title') || 'Música do Suno').replace(/\s*\|\s*Suno\s*$/i, '').trim();
-  const cover = metaContent(html, 'og:image') || null;
-  const audioUrl = extractAudioUrl(html) || CF_FALLBACK + clipId + '.m4a';
+  // 2) via HTML da página (resolve share links + título/capa em falta)
+  if (!title || !audioUrl || !clipId) {
+    const html = await fetchSunoHtml(url.href);
+    if (!clipId) {
+      const m = html.match(CLIP_RE) || html.match(/"id":"([0-9a-f-]{36})"/);
+      if (!m) throw new Error('Não foi achar a música neste link de partilha.');
+      clipId = m[1];
+    }
+    if (!title) title = metaContent(html, 'og:title');
+    if (!cover) cover = metaContent(html, 'og:image');
+    if (!audioUrl) audioUrl = extractAudioUrl(html);
+  }
+
+  title = (title || 'Música do Suno').replace(/\s*\|\s*Suno\s*$/i, '').trim();
+  audioUrl = audioUrl || CF_FALLBACK + clipId + '.m4a';
   return { title, cover, audioUrl, clipId, contentType: 'm4a-opus' };
+}
+
+// ---------- static-mode: Mango rights (relay -> direto -> cors-anywhere) ----------
+async function fetchRights(clipId) {
+  const body = JSON.stringify({ content_params: { content_id: clipId, content_type: 'clip' } });
+  const relay = getRelay();
+  const endpoints = [];
+  if (relay) endpoints.push(relay + '/rights');
+  endpoints.push(RIGHTS_URL);
+  endpoints.push('https://cors-anywhere.herokuapp.com/' + RIGHTS_URL);
+  let lastErr = 'Falha nos direitos do áudio.';
+  for (const ep of endpoints) {
+    try {
+      const r = await fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!r.ok) { lastErr = 'Falha nos direitos do áudio (' + r.status + ').'; continue; }
+      return await r.json();
+    } catch { lastErr = 'Não foi possível contactar a API do Suno (configure o relay em ⚙).'; }
+  }
+  throw new Error(lastErr);
 }
 
 // ---------- static-mode: Mango decryption (same as suno.com player) ----------
 async function decryptSunoAudio(clipId, audioUrl) {
-  const rr = await fetch(RIGHTS_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content_params: { content_id: clipId, content_type: 'clip' } }),
-  });
-  if (!rr.ok) throw new Error('Falha nos direitos do áudio (' + rr.status + ').');
-  const rights = await rr.json();
+  const rights = await fetchRights(clipId);
   if (!rights.key || !rights.iv || !rights.glt) throw new Error('Resposta de direitos incompleta.');
 
   const userKey = sha256(new TextEncoder().encode(rights.glt));
@@ -332,6 +380,22 @@ async function togglePreview() {
 
 downloadBtn.addEventListener('click', resolve);
 urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') resolve(); });
+
+// relay settings (static mode)
+const relayLink = $('#relayLink');
+if (relayLink && !SERVER_MODE) {
+  const saved = getRelay();
+  if (saved) relayLink.textContent = '⚙ Relay: ' + saved + ' (clique para mudar)';
+  relayLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    const cur = getRelay();
+    const v = prompt('URL do relay (Deno Deploy), ex: https://teu-app.deno.dev', cur);
+    if (v !== null) {
+      localStorage.setItem('suno-relay', v.trim());
+      relayLink.textContent = v.trim() ? '⚙ Relay: ' + v.trim() + ' (clique para mudar)' : '⚙ Configurar relay (Deno Deploy) — necessário no site estático';
+    }
+  });
+}
 wavBtn.addEventListener('click', downloadWav);
 origBtn.addEventListener('click', downloadOriginal);
 previewBtn.addEventListener('click', togglePreview);
